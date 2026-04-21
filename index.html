@@ -55,63 +55,34 @@
     .login-box input[type="submit"]:hover {
       background: #2575fc;
     }
-    .login-box .options {
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-    .login-box .options a {
-      color: #2575fc;
-      text-decoration: none;
-    }
-    .login-box .options a:hover {
-      text-decoration: underline;
-    }
   </style>
 </head>
 <body>
   <div class="login-box">
     <h2>Login</h2>
+    <form onsubmit="return authenticate()">
+      <label for="uname">Username</label>
+      <input type="text" id="uname" placeholder="Enter Username.." required />
 
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Practice Activity</title>
-</head>
-<body>
-    <form onsubmit="authenticate()">
-        <label for="uname">Username</label>
-        <input type="text" id="uname" placeholder="Enter Username.." required />
-        <input type="submit" value="login" />
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter Password.." required />
+
+      <input type="submit" value="Login" />
     </form>
+  </div>
 
-    <script>
-        function authenticate() {
-            var username = document.getElementById('uname').value;
-            if (username === 'janedoe') {
-                alert("Welcome, " + username + "!");
-            } else {
-                alert("Access denied. Invalid username.");
-            }
-        }
-    </script>
+  <script>
+    function authenticate() {
+      var username = document.getElementById('uname').value;
+      var password = document.getElementById('password').value;
 
-    <form onsubmit="authenticates()">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Enter Password.." required />
-        <input type="submit" value="login" />
-    </form>
-
-    <script>
-        function authenticates() {
-            var password = document.getElementById('password').value;
-            if (password === '12345678') {
-                alert("Welcome," + username + "!");
-            } else {
-                alert("Access denied. Invalid username or password.");
-            }
-        }
-    </script>
+      if (username === 'janedoe' && password === '12345678') {
+        alert("Welcome, " + username + "!");
+      } else {
+        alert("Access denied. Invalid username or password.");
+      }
+      return false;
+    }
+  </script>
 </body>
 </html>
